@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %} Profile Page {% endblock %}
+
+{% block container %}
+<div class="row">
+    <div class="col-6 offset-3 my-3">
+        <div class="row mt-2">
+            <p>Name: {{ user["name"] }}</p>
+        </div>
+        <div class="row mt-2">
+            <p>Surname: {{ user["surname"] }}</p>
+        </div>
+        <div class="row mt-2">
+            <img src="/static/images/{{ user['image'] }}">
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

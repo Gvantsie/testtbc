@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %} Register Page {% endblock %}
+
+{% block container %}
+<div class="row">
+    <form class="col-6 offset-3 my-3" method="post" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+
+        {% for errors in form.errors.values() %}
+            {% for error in errors %}
+                <div class="alert alert-danger">
+                    {{ error }}
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+        <div class="row mt-2">
+            {{ form.username(class="form-control" , placeholder=form.username.label.text ) }}
+        </div>
+        <div class="row mt-2">
+            {{ form.password(class="form-control" , placeholder=form.password.label.text ) }}
+        </div>
+        <div class="row mt-2">
+            {{ form.repeat_password(class="form-control" , placeholder=form.repeat_password.label.text ) }}
+        </div>
+        <div class="row mt-2">
+            {{ form.submit(class="btn btn-primary") }}
+        </div>
+
+    </form>
+</div>
+
+
+{% endblock %}
+
+
+
+

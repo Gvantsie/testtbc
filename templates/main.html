@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %} Main Page {% endblock %}
+
+{% block container %}
+
+<div class="row mb-3 mt-2">
+    <div class="col">
+        <div id="carouselExampleIndicators" class="carousel slide">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0"
+                        class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+                        aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+                        aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3"
+                        aria-label="Slide 4"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://imgstore.alta.ge/images/119312e6-0381-4355-8e21-da575f70ccab617f3c1b-18f9-4713-95d2-f54d14fddc42.png"
+                         class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://imgstore.alta.ge/images/60ca3d51-b5d7-432b-a243-bc34cfea75dd0ee84a83-6deb-492c-b584-5c07d82325c2.jpeg"
+                         class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://imgstore.alta.ge/images/b90fdb90-0215-4097-a8f6-a2bdb2055eb29966aca1-d0a0-41a1-95e1-3a47114e610b.png"
+                         class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://imgstore.alta.ge/images/cad5c4b5-fe1a-4fac-b3b6-7c8171676977859e4d18-65db-4697-8732-1383551f89da.png"
+                         class="d-block w-100" alt="...">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+                    data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+                    data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="row row-cols-lg-4 row-cols-md-2 row-cols-1 g-2">
+    {% for product in products %}
+    <div class="col">
+        <div class="card h-100" style="width: 18rem;">
+            <img src="/static/images/{{ product.image }}" class="card-img-top" alt="..." height="180px">
+            <div class="card-body">
+                <h5 class="card-title">{{ product.price }} ₾</h5>
+                <p class="card-text">{{ product.name }}</p>
+                <a href="/product/{{ product.id }}" class="btn btn-outline-warning">დათვალიერება</a>
+                {% if role == "Admin" %}
+                <a href="/delete_product/{{ product.id }}" class="btn btn-outline-danger">წაშლა</a>
+                <a href="/update_product/{{ product.id }}" class="btn btn-outline-info">რედაქტირება</a>
+                {% elif role == "Moderator" %}
+                <a href="/update_product/{{ product.id }}" class="btn btn-outline-info">რედაქტირება</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
+
